@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سیستم رزرو بلیط قطار</title>
+    <link rel="stylesheet" href="/styles/style.css">
+</head>
+<body>
+
+    <!-- هدر و منو -->
+    <header>
+        <nav>
+            <div class="logo">سامانه رزرو بلیط قطار</div>
+            <!-- منوی مهمان -->
+            <ul id="nav-guest">
+                <li><a href="#" class="nav-link" data-section="home-section">خانه</a></li>
+                <li><a href="#" class="nav-link" data-section="login-section">ورود</a></li>
+                <li><a href="#" class="nav-link" data-section="register-section">ثبت‌نام</a></li>
+            </ul>
+            <!-- منوی کاربر عادی -->
+            <ul id="nav-user" class="hidden">
+                <li><a href="#" class="nav-link" data-section="home-section">جستجو</a></li>
+                <li><a href="#" class="nav-link" data-section="dashboard-section">بلیط‌های من</a></li>
+                <li><span class="wallet-badge">👛 <span id="user-balance">0</span> تومان</span></li>
+                <li><span id="user-welcome"></span></li>
+                <li><a href="#" id="btn-logout-user">خروج</a></li>
+            </ul>
+            <!-- منوی ادمین -->
+            <ul id="nav-admin" class="hidden">
+                <li><a href="#" class="nav-link" data-section="admin-section">پنل مدیریت</a></li>
+                <li><span id="admin-welcome">مدیر سیستم</span></li>
+                <li><a href="#" id="btn-logout-admin">خروج</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- بخش اصلی -->
+    <main>
+
+        <!-- ۱. خانه و جستجوی پیشرفته -->
+        <section id="home-section" class="active-section">
+            <div class="hero">
+                <h1>سفری راحت و ایمن با قطارهای ما</h1>
+                <div class="search-box">
+                    <div class="search-inputs">
+                        <input type="text" id="search-source" placeholder="مبدأ (مثلاً ارومیه)">
+                        <input type="text" id="search-dest" placeholder="مقصد (مثلاً اصفهان)">
+                        <input type="text" id="search-date" placeholder="تاریخ (مثلاً 1404/11/20)">
+                    </div>
+                    <button id="btn-search-main">جستجو</button>
+                </div>
+            </div>
+
+            <div class="container main-layout">
+                <!-- سایدبار فیلترها -->
+                <aside class="filters-sidebar">
+                    <div class="filter-group">
+                        <h3>فیلترها</h3>
+                        <label class="filter-label">حداکثر قیمت:</label>
+                        <input type="range" id="filter-price" min="0" max="10000000" step="10000" value="10000000">
+                        <div class="price-labels">
+                            <span>0</span>
+                            <span id="price-value-display">10,000,000</span>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="filter-available">
+                            فقط قطارهای دارای ظرفیت
+                        </label>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">زمان حرکت:</label>
+                        <select id="filter-time">
+                            <option value="all">همه زمان‌ها</option>
+                            <option value="morning">صبح (۰۰:۰۰ تا ۱۲:۰۰)</option>
+                            <option value="evening">عصر و شب (۱۲:۰۰ تا ۲۴:۰۰)</option>
+                        </select>
+                    </div>
+
+                    <button id="btn-reset-filters" class="secondary-btn small-btn full-width mt-10">حذف فیلترها</button>
+                </aside>
+
+                <div class="results-area">
+                    <div class="sort-bar">
+                        <h2>لیست قطارهای موجود</h2>
+                        <div class="sort-controls">
+                            <label>مرتب‌سازی:</label>
+                            <select id="sort-select">
+                                <option value="price-asc">ارزان‌ترین</option>
+                                <option value="price-desc">گران‌ترین</option>
+                                <option value="time-asc"> براساس ساعت حرکت</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="public-trains-grid" class="trains-grid">
+                        <!-- کارت‌های قطار توسط جاوااسکریپت اینجا ساخته می‌شوند -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ۲. بخش احراز هویت -->
+        <section id="auth-section" class="hidden">
+            <div class="container">
+                <!-- باکس ورود -->
+                <div id="login-box" class="auth-box">
+                    <h2>ورود به حساب</h2>
+                    <form id="form-login">
+                        <input type="email" id="login-email" placeholder="ایمیل" required>
+                        <input type="password" id="login-pass" placeholder="رمز عبور" required>
+                        <button type="submit">ورود</button>
+                    </form>
+                </div>
+
+                <!-- باکس ثبت‌نام -->
+                <div id="register-box" class="auth-box hidden">
+                    <h2>ثبت‌نام کاربر جدید</h2>
+                    <form id="form-register">
+                        <input type="text" id="reg-name" placeholder="نام کامل" required>
+                        <input type="email" id="reg-email" placeholder="ایمیل" required>
+                        <input type="password" id="reg-pass" placeholder="رمز عبور" required>
+                        <button type="submit">ثبت‌نام</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ۳. داشبورد کاربر -->
+        <section id="dashboard-section" class="hidden">
+            <div class="container">
+                <h2>بلیط‌های من</h2>
+                <div id="user-tickets" class="tickets-list">
+                    <!-- لیست بلیط‌ها -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ۴. پنل ادمین -->
+        <section id="admin-section" class="hidden">
+            <div class="container">
+                <h2>پنل مدیریت</h2>
+
+                <!-- تب‌های مدیریت -->
+                <div class="admin-tabs">
+                    <button class="admin-tab-btn active" data-tab="bookings">مدیریت رزروها</button>
+                    <button class="admin-tab-btn" data-tab="trains">مدیریت قطارها</button>
+                </div>
+
+                <!-- تب ۱: لیست رزروها -->
+                <div id="tab-bookings" class="admin-content active">
+                    <table id="admin-bookings-table">
+                        <thead>
+                            <tr>
+                                <th>شناسه</th>
+                                <th>کاربر</th>
+                                <th>مسیر</th>
+                                <th>تاریخ و ساعت</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <!-- تب ۲: مدیریت قطارها -->
+                <div id="tab-trains" class="admin-content hidden">
+                    <div class="action-bar">
+                        <button id="btn-add-train" class="success-btn">+ افزودن قطار جدید</button>
+                    </div>
+                    <table id="admin-trains-table">
+                        <thead>
+                            <tr>
+                                <th>شناسه</th>
+                                <th>مبدأ - مقصد</th>
+                                <th>تاریخ</th>
+                                <th>ساعت</th>
+                                <th>ظرفیت</th>
+                                <th>قیمت</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- مودال پرداخت -->
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-payment-modal">&times;</span>
+            <h2>درگاه پرداخت شتاب</h2>
+            <div class="payment-details">
+                <p><strong>مبلغ قابل پرداخت:</strong> <span id="pay-amount"></span> تومان</p>
+                <p><strong>موجودی کیف پول شما:</strong> <span id="wallet-amount-display"></span> تومان</p>
+                <p><small id="pay-train-info"></small></p>
+            </div>
+            <div class="payment-actions modal-actions-col">
+                <button id="btn-pay-wallet" class="pay-btn wallet-pay-btn">
+                    پرداخت با موجودی کیف پول
+                </button>
+
+                <div class="divider">--- یا پرداخت مستقیم بانکی ---</div>
+
+                <form id="form-bank-payment" class="payment-form">
+                    <input type="text" id="card-number" placeholder="شماره کارت (۱۶ رقم)" required pattern="\d{16}">
+                    <div class="row">
+                        <input type="text" placeholder="CVV2" required class="half-width">
+                        <input type="text" placeholder="تاریخ" required class="half-width">
+                    </div>
+                    <input type="password" id="card-pass" placeholder="رمز دوم" required>
+                    <button type="submit" class="pay-btn">پرداخت بانکی</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال نمایش بلیط -->
+    <div id="ticket-modal" class="modal">
+        <div class="ticket-paper">
+            <div class="ticket-header">
+                <h3>🎫 بلیط قطار</h3>
+            </div>
+            <div id="ticket-content" class="ticket-body"></div>
+            <div class="ticket-footer">
+                <button onclick="window.print()">چاپ بلیط</button>
+                <button id="close-ticket-modal" class="secondary-btn">بستن</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال افزودن/ویرایش قطار -->
+    <div id="train-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-train-modal">&times;</span>
+            <h2 id="train-modal-title">افزودن قطار</h2>
+            <form id="form-train-save" class="train-form">
+                <input type="hidden" id="edit-train-id">
+                <div class="row">
+                    <input type="text" id="train-source" placeholder="مبدأ (مثلاً تهران)" required class="half-width">
+                    <input type="text" id="train-dest" placeholder="مقصد (مثلاً شیراز)" required class="half-width">
+                </div>
+                <div class="row">
+                    <input type="text" id="train-date" placeholder="تاریخ (مثلاً 1403/01/05)" required class="half-width">
+                    <input type="text" id="train-time" placeholder="ساعت (مثلاً 14:30)" required class="half-width">
+                </div>
+                <div class="row">
+                    <input type="number" id="train-capacity" placeholder="ظرفیت" required class="half-width">
+                </div>
+                <input type="number" id="train-price" placeholder="قیمت (تومان)" required>
+                <button type="submit" class="pay-btn">ذخیره اطلاعات</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- کانتینر برای پیغام‌های Toast -->
+    <div id="toast-container"></div>
+
+    <!-- مودال تایید عملیات -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content confirm-box">
+            <h3 class="confirm-title">تایید عملیات</h3>
+            <p id="confirm-message" class="confirm-msg">آیا مطمئن هستید؟</p>
+            <div class="modal-actions confirm-actions">
+                <button id="btn-confirm-yes" class="pay-btn success-btn width-100">بله</button>
+                <button id="btn-confirm-no" class="pay-btn error-btn width-100">خیر</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/scripts/script.js"></script>
+</body>
+</html>

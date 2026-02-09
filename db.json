@@ -1,0 +1,260 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "مدیر سیستم",
+      "email": "admin@train.com",
+      "password": "admin",
+      "role": "admin"
+    },
+    {
+      "id": "2",
+      "name": "سارا رضایی",
+      "email": "sara@gmail.com",
+      "password": "123",
+      "role": "user",
+      "balance": 250000
+    },
+    {
+      "id": "3",
+      "name": "علی محمدی",
+      "email": "ali@test.com",
+      "password": "123",
+      "role": "user",
+      "balance": 500000
+    },
+    {
+      "id": "4",
+      "name": "زهرا کبیری",
+      "email": "zahra@test.com",
+      "password": "123",
+      "role": "user",
+      "balance": 1500000
+    },
+    {
+      "id": "5",
+      "name": "رضا پروری",
+      "email": "reza@test.com",
+      "password": "123",
+      "role": "user",
+      "balance": 0
+    },
+    {
+      "id": "6",
+      "name": "مریم ابراهیمی",
+      "email": "maryam@test.com",
+      "password": "123",
+      "role": "user",
+      "balance": 250000
+    },
+    {
+      "id": "7",
+      "name": "امیر حسین‌زاده",
+      "email": "amir@test.com",
+      "password": "123",
+      "role": "user",
+      "balance": 850000
+    }
+  ],
+  "trains": [
+    {
+      "id": "1",
+      "source": "ارومیه",
+      "destination": "تبریز",
+      "date": "1404/11/25",
+      "time": "09:30",
+      "capacity": 50,
+      "price": "250000"
+    },
+    {
+      "id": "2",
+      "source": "ارومیه",
+      "destination": "تهران",
+      "date": "1404/12/19",
+      "time": "14:30",
+      "capacity": 19,
+      "price": "880000"
+    },
+    {
+      "id": "3",
+      "source": "تهران",
+      "destination": "مشهد",
+      "date": "1404/12/01",
+      "time": "08:00",
+      "capacity": 45,
+      "price": "450000"
+    },
+    {
+      "id": "4",
+      "source": "مشهد",
+      "destination": "تهران",
+      "date": "1404/12/02",
+      "time": "22:00",
+      "capacity": 60,
+      "price": "420000"
+    },
+    {
+      "id": "5",
+      "source": "تهران",
+      "destination": "شیراز",
+      "date": "1404/12/05",
+      "time": "14:00",
+      "capacity": 30,
+      "price": "550000"
+    },
+    {
+      "id": "6",
+      "source": "شیراز",
+      "destination": "تهران",
+      "date": "1404/12/06",
+      "time": "09:30",
+      "capacity": 0,
+      "price": "550000"
+    },
+    {
+      "id": "7",
+      "source": "اصفهان",
+      "destination": "یزد",
+      "date": "1404/12/10",
+      "time": "10:00",
+      "capacity": 25,
+      "price": "150000"
+    },
+    {
+      "id": "8",
+      "source": "تهران",
+      "destination": "تبریز",
+      "date": "1404/12/12",
+      "time": "07:45",
+      "capacity": 40,
+      "price": "320000"
+    },
+    {
+      "id": "9",
+      "source": "تبریز",
+      "destination": "تهران",
+      "date": "1404/12/13",
+      "time": "19:00",
+      "capacity": 15,
+      "price": "320000"
+    },
+    {
+      "id": "10",
+      "source": "تهران",
+      "destination": "بندرعباس",
+      "date": "1404/12/15",
+      "time": "13:00",
+      "capacity": 55,
+      "price": "850000"
+    },
+    {
+      "id": "11",
+      "source": "ارومیه",
+      "destination": "تهران",
+      "date": "1404/12/20",
+      "time": "16:00",
+      "capacity": 12,
+      "price": "400000"
+    },
+    {
+      "id": "12",
+      "source": "رشت",
+      "destination": "تهران",
+      "date": "1404/12/22",
+      "time": "08:00",
+      "capacity": 35,
+      "price": "200000"
+    },
+    {
+      "id": "13",
+      "source": "تهران",
+      "destination": "اهواز",
+      "date": "1404/12/25",
+      "time": "11:30",
+      "capacity": 48,
+      "price": "480000"
+    },
+    {
+      "id": "14",
+      "source": "مشهد",
+      "destination": "اصفهان",
+      "date": "1404/12/28",
+      "time": "15:00",
+      "capacity": 20,
+      "price": "600000"
+    },
+    {
+      "id": "15",
+      "source": "تهران",
+      "destination": "مشهد",
+      "date": "1405/01/02",
+      "time": "09:00",
+      "capacity": 10,
+      "price": "750000"
+    },
+    {
+      "id": "16",
+      "source": "کرمان",
+      "destination": "تهران",
+      "date": "1405/01/05",
+      "time": "20:00",
+      "capacity": 30,
+      "price": "500000"
+    },
+    {
+      "id": "17",
+      "source": "یزد",
+      "destination": "مشهد",
+      "date": "1405/01/08",
+      "time": "14:45",
+      "capacity": 25,
+      "price": "580000"
+    },
+    {
+      "id": "18",
+      "source": "تهران",
+      "destination": "ساری",
+      "date": "1405/01/10",
+      "time": "07:00",
+      "capacity": 40,
+      "price": "180000"
+    },
+    {
+      "id": "19",
+      "source": "زنجان",
+      "destination": "مشهد",
+      "date": "1405/01/12",
+      "time": "12:00",
+      "capacity": 18,
+      "price": "620000"
+    },
+    {
+      "id": "20",
+      "source": "تهران",
+      "destination": "گرگان",
+      "date": "1405/01/15",
+      "time": "23:00",
+      "capacity": 50,
+      "price": "350000"
+    },
+    {
+      "id": "21",
+      "source": "تبریز",
+      "destination": "مشهد",
+      "date": "1405/01/18",
+      "time": "10:00",
+      "capacity": 5,
+      "price": "900000"
+    },
+    {
+      "id": "22",
+      "source": "کرج",
+      "destination": "مشهد",
+      "date": "1405/01/20",
+      "time": "18:30",
+      "capacity": 60,
+      "price": "430000"
+    }
+  ],
+  "bookings": []
+}
